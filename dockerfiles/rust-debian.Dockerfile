@@ -54,7 +54,7 @@ ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
     GITHUB_WORKDIR=/__w \
     PATH=/usr/local/cargo/bin:$PATH \
-    RUST_VERSION=1.100.0
+    RUST_VERSION=1.100.1
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
