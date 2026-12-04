@@ -13,6 +13,7 @@ Base images for Rust and Python projects, built for `linux/amd64` and
 | ------------------------------------------ | ---------------------------------------------------------------- |
 | `dockerfiles/rust-debian.Dockerfile`       | `<version>-rust-debian`, `<version>-rust-debian-dev`             |
 | `dockerfiles/python3.14-debian.Dockerfile` | `<version>-python3.14-debian`, `<version>-python3.14-debian-dev` |
+| `dockerfiles/lamelle-debian.Dockerfile`    | `<version>-lamelle-debian`, `<version>-lamelle-debian-dev`       |
 
 Each Dockerfile has two stages:
 
@@ -27,6 +28,20 @@ and crane.
 `python3.14-debian` starts from `python:3.15-slim-trixie`. Its build image
 adds build-essential, pkg-config, git, git-lfs, jq, curl, unzip,
 gettext, the AWS CLI, uv and crane.
+
+`lamelle-debian` is the CI image of lamelle, a whole-slide image library
+compared with OpenSlide and fastslide. It starts from `debian:trixie-slim`
+and builds OpenSlide 4.0.1 and the fastslide C API from their upstream
+sources, pinned by tag and commit. Its runtime image adds their shared
+libraries (`libfastslide_c.so` in `/usr/local/lib/fastslide`,
+`FASTSLIDE_PREFIX=/usr/local`). Its build image adds their headers,
+pkg-config files (`openslide`, `fastslide_c`), OpenSlide's tools and the
+fastslide Python package; Rust stable, lamelle's MSRV and a pinned nightly
+(`nightly-2026-12-01`, Miri, sanitizers) with the wasm32 and i686 targets;
+cargo-nextest,
+cargo-llvm-cov, cargo-hack, cargo-semver-checks, cargo-fuzz, maturin and
+wasm-bindgen-cli; clang, cmake, nasm, the i686 multilib (amd64 only),
+valgrind, Node.js, Firefox ESR, geckodriver, gh, uv and the AWS CLI.
 
 ## How it is built
 
@@ -43,7 +58,10 @@ come from [AzAvalon/workflows](https://github.com/AzAvalon/workflows):
   on its own (automatic analysis), with no CI job.
 
 Renovate updates the base image digests, the Rust version, the cargo
-tools, the Python packages, uv, crane, the actions and the workflow refs.
+tools, the Python packages, uv, crane, Node.js, geckodriver, OpenSlide,
+fastslide, the actions and the workflow refs. The sha256 sums of the
+downloads, lamelle's MSRV, the nightly and wasm-bindgen-cli (it follows
+lamelle's `Cargo.lock`) are bumped by hand.
 
 ## Repository settings
 

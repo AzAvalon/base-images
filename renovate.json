@@ -23,7 +23,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^dockerfiles/rust-.*\\.Dockerfile$/"
+        "/^dockerfiles/(rust|lamelle)-.*\\.Dockerfile$/"
       ],
       "matchStrings": [
         "RUST_VERSION=(?<currentValue>[^\\s\\\\]+)"
@@ -37,7 +37,7 @@
       "customType": "regex",
       "description": "rustup-init release downloaded in the dev stage",
       "managerFilePatterns": [
-        "/^dockerfiles/rust-.*\\.Dockerfile$/"
+        "/^dockerfiles/(rust|lamelle)-.*\\.Dockerfile$/"
       ],
       "matchStrings": [
         "RUSTUP_VERSION=(?<currentValue>[^\\s\\\\]+)"
@@ -49,7 +49,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^dockerfiles/rust-.*\\.Dockerfile$/"
+        "/^dockerfiles/(rust|lamelle)-.*\\.Dockerfile$/"
       ],
       "matchStrings": [
         "BINSTALL_VERSION=(?<currentValue>[^\\s\\\\]+)"
@@ -63,7 +63,7 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^dockerfiles/rust-.*\\.Dockerfile$/"
+        "/^dockerfiles/(rust|lamelle)-.*\\.Dockerfile$/"
       ],
       "matchStrings": [
         "(?<depName>[a-z0-9][a-z0-9-]*)@(?<currentValue>[0-9][^\\s\\\\]*)"
@@ -73,15 +73,69 @@
     },
     {
       "customType": "regex",
-      "description": "Python packages installed with uv pip in the dev stage",
+      "description": "Python packages installed with uv pip",
       "managerFilePatterns": [
-        "/^dockerfiles/python.*\\.Dockerfile$/"
+        "/^dockerfiles/(python.*|lamelle-.*)\\.Dockerfile$/"
       ],
       "matchStrings": [
         "(?<depName>[a-zA-Z0-9][a-zA-Z0-9._-]*)==(?<currentValue>[^\\s\\\\]+)"
       ],
       "datasourceTemplate": "pypi",
       "versioningTemplate": "pep440"
+    },
+    {
+      "customType": "regex",
+      "description": "OpenSlide built from source in lamelle-debian, pinned by tag and commit",
+      "managerFilePatterns": [
+        "/^dockerfiles/lamelle-.*\\.Dockerfile$/"
+      ],
+      "matchStrings": [
+        "OPENSLIDE_VERSION=(?<currentValue>[^\\s\\\\]+)\\s*\\\\\\s*OPENSLIDE_COMMIT=(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "depNameTemplate": "openslide/openslide",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v?(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "fastslide built from source in lamelle-debian, pinned by tag and commit",
+      "managerFilePatterns": [
+        "/^dockerfiles/lamelle-.*\\.Dockerfile$/"
+      ],
+      "matchStrings": [
+        "FASTSLIDE_VERSION=(?<currentValue>[^\\s\\\\]+)\\s*\\\\\\s*FASTSLIDE_COMMIT=(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "depNameTemplate": "NKI-AI/fastslide",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Node.js release downloaded in the lamelle-debian dev stage",
+      "managerFilePatterns": [
+        "/^dockerfiles/lamelle-.*\\.Dockerfile$/"
+      ],
+      "matchStrings": [
+        "NODE_VERSION=(?<currentValue>[^\\s\\\\]+)"
+      ],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    },
+    {
+      "customType": "regex",
+      "description": "geckodriver release downloaded in the lamelle-debian dev stage",
+      "managerFilePatterns": [
+        "/^dockerfiles/lamelle-.*\\.Dockerfile$/"
+      ],
+      "matchStrings": [
+        "GECKODRIVER_VERSION=(?<currentValue>[^\\s\\\\]+)"
+      ],
+      "depNameTemplate": "mozilla/geckodriver",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.*)$",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
@@ -174,16 +228,30 @@
       "automergeType": "pr"
     },
     {
-      "description": "rustup-init and cargo-binstall are checked against sha256 sums in the Dockerfile that Renovate cannot update: no automerge, the sums are bumped by hand in the PR",
+      "description": "Downloads checked against sha256 sums in the Dockerfiles that Renovate cannot update, and the libraries lamelle-debian builds from source: no automerge, the sums are bumped by hand in the PR",
       "matchPackageNames": [
         "rust-lang/rustup",
-        "cargo-bins/cargo-binstall"
+        "cargo-bins/cargo-binstall",
+        "node",
+        "mozilla/geckodriver",
+        "openslide/openslide",
+        "NKI-AI/fastslide"
       ],
       "groupName": "pinned installers",
       "automerge": false,
       "prBodyNotes": [
-        "Update the matching `*_SHA256_*` build args in `dockerfiles/rust-debian.Dockerfile` before merging; the build fails until they match."
+        "Update the matching `*_SHA256_*` build args in the Dockerfiles before merging; the build fails until they match."
       ]
+    },
+    {
+      "description": "wasm-bindgen-cli must equal the wasm-bindgen of lamelle's Cargo.lock: bumped by hand with it",
+      "matchFileNames": [
+        "dockerfiles/lamelle-debian.Dockerfile"
+      ],
+      "matchPackageNames": [
+        "wasm-bindgen-cli"
+      ],
+      "enabled": false
     }
   ]
 }
