@@ -1,3 +1,17 @@
+## [0.3.0](https://github.com/AzAvalon/base-images/compare/0.2.0...0.3.0) (2026-12-04)
+
+### Features
+
+* dev image for lamelle project ([5219d3c](https://github.com/AzAvalon/base-images/commit/5219d3cfd1c62cb3b805a7078dba80638b79263b))
+
+### Bug Fixes
+
+* **rust-debian:** accept ca-certificates point releases ([c53cea9](https://github.com/AzAvalon/base-images/commit/c53cea982ed9bbe962c55896fca81353863b8709))
+
+### Documentation
+
+* say python 3.15 where the image starts from python:3.15-slim-trixie ([bef7443](https://github.com/AzAvalon/base-images/commit/bef7443972e3d7141f4e97b1e8030ff730e74d22))
+
 ## [0.2.0](https://github.com/AzAvalon/base-images/compare/0.1.0...0.2.0) (2026-11-19)
 
 ### Features
