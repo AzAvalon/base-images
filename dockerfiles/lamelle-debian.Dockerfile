@@ -245,8 +245,12 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     echo "${binstall_sha}  /tmp/cargo-binstall.tgz" | sha256sum -c - && \
     tar -xzf /tmp/cargo-binstall.tgz -C "$CARGO_HOME/bin" cargo-binstall && \
     cargo binstall cargo-llvm-cov@0.9.2 cargo-nextest@0.9.152 cargo-hack@0.6.47 \
-      cargo-semver-checks@0.52.0 cargo-fuzz@0.13.2 maturin@1.16.0 \
+      cargo-semver-checks@0.52.0 maturin@1.16.0 cargo-about@0.9.3 \
       wasm-bindgen-cli@0.2.130 --no-confirm --locked && \
+    # cargo-fuzz builds for the target it was built for: the glibc build, not
+    # the static musl one binstall prefers, where the sanitizers cannot link
+    cargo binstall cargo-fuzz@0.13.2 --targets "${arch}-unknown-linux-gnu" \
+      --disable-strategies compile --no-confirm --locked && \
     # Python packages, from wheels only: no setup script runs at build time.
     # fastslide's numpy is python3-numpy.
     uv pip install --system --break-system-packages --no-build awscli==1.46.3 && \
