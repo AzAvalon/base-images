@@ -48,8 +48,8 @@ RUN meson setup build --buildtype=release --prefix=/usr/local --libdir=lib \
 
 FROM builder AS fastslide-source
 
-ARG FASTSLIDE_VERSION=0.8.1 \
-    FASTSLIDE_COMMIT=3c511d965f33064b644027ca64aeb06a9a3071b7
+ARG FASTSLIDE_VERSION=0.8.6 \
+    FASTSLIDE_COMMIT=004355421e0ff4683ca7f381f6c56f03c2012ef5
 RUN git clone --depth 1 --branch "$FASTSLIDE_VERSION" https://github.com/NKI-AI/fastslide /src/fastslide && \
     test "$(git -C /src/fastslide rev-parse HEAD)" = "$FASTSLIDE_COMMIT"
 # C flags for fastslide's wraps: jxrlib passes mismatched pointer types, an
