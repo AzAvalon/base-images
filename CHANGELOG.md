@@ -1,3 +1,13 @@
+## [0.5.0](https://github.com/AzAvalon/base-images/compare/0.4.0...0.5.0) (2026-12-05)
+
+### Features
+
+* **lamelle-debian:** fastslide 0.8.6 ([97f1be7](https://github.com/AzAvalon/base-images/commit/97f1be749298514d7bed7e02de4b6f19083510b7))
+
+### Bug Fixes
+
+* **lamelle-debian:** keep fastslide's static codecs private ([ead1ce2](https://github.com/AzAvalon/base-images/commit/ead1ce29c881d66d238df58cdf85360bee741139))
+
 ## [0.4.0](https://github.com/AzAvalon/base-images/compare/0.3.0...0.4.0) (2026-12-05)
 
 ### Features
