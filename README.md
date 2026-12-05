@@ -38,10 +38,10 @@ libraries (`libfastslide_c.so` in `/usr/local/lib/fastslide`,
 pkg-config files (`openslide`, `fastslide_c`), OpenSlide's tools and the
 fastslide Python package; Rust stable, lamelle's MSRV and a pinned nightly
 (`nightly-2026-12-01`, Miri, sanitizers) with the wasm32 and i686 targets;
-cargo-nextest,
-cargo-llvm-cov, cargo-hack, cargo-semver-checks, cargo-fuzz, maturin and
-wasm-bindgen-cli; clang, cmake, nasm, the i686 multilib (amd64 only),
-valgrind, Node.js, Firefox ESR, geckodriver, gh, uv and the AWS CLI.
+cargo-nextest, cargo-llvm-cov, cargo-hack, cargo-semver-checks, cargo-fuzz
+(its glibc build), cargo-about, maturin and wasm-bindgen-cli; clang, cmake,
+nasm, the i686 multilib (amd64 only), valgrind, Node.js, Firefox ESR,
+geckodriver, gh, uv and the AWS CLI.
 
 ## How it is built
 
