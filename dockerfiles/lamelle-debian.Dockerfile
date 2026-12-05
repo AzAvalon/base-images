@@ -57,21 +57,29 @@ RUN git clone --depth 1 --branch "$FASTSLIDE_VERSION" https://github.com/NKI-AI/
 # libjpeg-turbo builds its SIMD dispatcher without -fPIC, which a shared
 # library (the C API, the Python extension) cannot link
 ENV FASTSLIDE_CFLAGS="-fPIC -Wno-error=incompatible-pointer-types"
+# Linker flags for the shared libraries: the codecs linked in statically stay
+# private. Without --exclude-libs the bundled libjpeg-turbo's jpeg_* functions
+# are exported, and in a process that also loads OpenSlide (libjpeg.so.62)
+# the dynamic linker binds one library's libjpeg calls to the other's copy:
+# OpenSlide fails with "Wrong JPEG library version: library is 80, caller
+# expects 62".
+ENV FASTSLIDE_LDFLAGS="-Wl,--exclude-libs,ALL"
 
 # The C API as one self-contained shared library, libfastslide_c.so (its
-# codecs linked in statically, only its C symbols exported), as fastslide's
-# release builds it. It goes to <prefix>/lib/fastslide, where lamelle's bench
+# codecs linked in statically and kept private: only its C symbols exported,
+# checked), as fastslide's release builds it. It goes to <prefix>/lib/fastslide, where lamelle's bench
 # looks for it (FASTSLIDE_PREFIX).
 FROM fastslide-source AS fastslide
 
 ARG FASTSLIDE_VERSION
 WORKDIR /src/fastslide
-RUN CFLAGS="$FASTSLIDE_CFLAGS" meson setup build --wrap-mode=forcefallback --buildtype=release \
+RUN CFLAGS="$FASTSLIDE_CFLAGS" LDFLAGS="$FASTSLIDE_LDFLAGS" meson setup build --wrap-mode=forcefallback --buildtype=release \
       -Ddefault_library=static -Dbuild_c_api=true -Dshared_c_api=true \
       -Dbuild_python=false -Dbuild_tests=false -Dbuild_tool=false \
       -Dsimpletiff:default_library=static -Dsimpletiff:build_tests=false \
       -Dhighway:test_standalone=true -Dpugixml:tests=false -Dlibdicom:tests=false && \
     meson compile -C build fastslide_c && \
+    test "$(nm -D --defined-only build/libfastslide_c.so | grep -c ' jpeg_')" = 0 && \
     install -D -m 0755 build/libfastslide_c.so /runtime/usr/local/lib/fastslide/libfastslide_c.so && \
     install -D -m 0644 LICENSE /runtime/usr/local/share/doc/fastslide/LICENSE && \
     mkdir -p /runtime/etc/ld.so.conf.d /devel/usr/local/include/fastslide /devel/usr/local/lib/pkgconfig && \
@@ -99,7 +107,7 @@ RUN --mount=type=cache,mode=0755,target=/root/.cache/uv \
     uv venv --python /usr/bin/python3 /venv && \
     uv pip install --python /venv/bin/python --no-build \
       meson-python==0.22.1 meson==1.12.1 ninja==1.13.2 nanobind==3.1.0 && \
-    CFLAGS="$FASTSLIDE_CFLAGS" PATH=/venv/bin:$PATH uv build --wheel --no-build-isolation --python /venv/bin/python \
+    CFLAGS="$FASTSLIDE_CFLAGS" LDFLAGS="$FASTSLIDE_LDFLAGS" PATH=/venv/bin:$PATH uv build --wheel --no-build-isolation --python /venv/bin/python \
       --out-dir /wheels /src/fastslide
 
 
