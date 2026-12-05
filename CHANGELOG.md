@@ -1,3 +1,9 @@
+## [0.4.0](https://github.com/AzAvalon/base-images/compare/0.3.0...0.4.0) (2026-12-05)
+
+### Features
+
+* cargo-about and the glibc cargo-fuzz in lamelle-debian ([c779bca](https://github.com/AzAvalon/base-images/commit/c779bca4811d94339222f66f2d63ad430c2a8ad0))
+
 ## [0.3.0](https://github.com/AzAvalon/base-images/compare/0.2.0...0.3.0) (2026-12-04)
 
 ### Features
