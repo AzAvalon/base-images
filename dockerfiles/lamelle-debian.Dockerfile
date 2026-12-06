@@ -212,7 +212,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     apt-get update -qq && \
     # shellcheck disable=SC2086
     apt-get install -y --no-install-recommends \
-    build-essential=12.* clang=1:19.* make=4.* pkg-config=1.* cmake=3.* nasm=2.* \
+    build-essential=12.* clang=1:19.* libclang-rt-19-dev=1:19.* make=4.* pkg-config=1.* \
+    cmake=3.* nasm=2.* \
     valgrind=1:3.* git=1:2.* git-lfs=3.* curl=8.* xz-utils=5.* jq=1.* gh=2.* \
     python3-dev=3.13.* python3-pip=25.* python3-venv=3.13.* python3-numpy=1:2.* \
     firefox-esr=153.* \
