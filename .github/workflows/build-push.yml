@@ -20,7 +20,7 @@ jobs:
       matrix:
         filename: ["rust-debian", "python3.14-debian", "lamelle-debian"]
 
-    uses: AzAvalon/workflows/.github/workflows/_build_push_docker.yml@459f938778be2a1d56a5cf963a5bbc715bd78c23 # 0.2.0
+    uses: AzAvalon/workflows/.github/workflows/_build_push_docker.yml@bbfcbaf84ef58b75527d98616f71e59183017ab2 # 0.5.0
     permissions:
       contents: read
       id-token: write # cosign keyless signing
