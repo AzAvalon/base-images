@@ -1,3 +1,10 @@
+## [0.5.1](https://github.com/AzAvalon/base-images/compare/0.5.0...0.5.1) (2026-12-07)
+
+### Bug Fixes
+
+* **deps:** update AzAvalon/workflows to 0.5.0 ([c18b8ec](https://github.com/AzAvalon/base-images/commit/c18b8ec91c3fae3f58f474cfe3bbcce823888fc4))
+* **lamelle-debian:** clang's sanitizer runtimes ([3a0912b](https://github.com/AzAvalon/base-images/commit/3a0912b871fe2b681f01a39cef1130493b25cf51))
+
 ## [0.5.0](https://github.com/AzAvalon/base-images/compare/0.4.0...0.5.0) (2026-12-05)
 
 ### Features
