@@ -253,7 +253,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
       "https://github.com/cargo-bins/cargo-binstall/releases/download/v${BINSTALL_VERSION}/cargo-binstall-${arch}-unknown-linux-musl.tgz" && \
     echo "${binstall_sha}  /tmp/cargo-binstall.tgz" | sha256sum -c - && \
     tar -xzf /tmp/cargo-binstall.tgz -C "$CARGO_HOME/bin" cargo-binstall && \
-    cargo binstall cargo-llvm-cov@0.9.2 cargo-nextest@0.9.152 cargo-hack@0.6.47 \
+    cargo binstall cargo-llvm-cov@0.9.4 cargo-nextest@0.9.154 cargo-hack@0.6.48 \
       cargo-semver-checks@0.52.0 maturin@1.16.0 cargo-about@0.9.3 \
       wasm-bindgen-cli@0.2.130 --no-confirm --locked && \
     # cargo-fuzz builds for the target it was built for: the glibc build, not
