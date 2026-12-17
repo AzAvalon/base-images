@@ -102,7 +102,7 @@ RUN CFLAGS="$FASTSLIDE_CFLAGS" LDFLAGS="$FASTSLIDE_LDFLAGS" meson setup build --
 # options from its pyproject.toml.
 FROM fastslide-source AS fastslide-wheel
 
-COPY --link --from=ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb /uv /usr/local/bin/
+COPY --link --from=ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /usr/local/bin/
 RUN --mount=type=cache,mode=0755,target=/root/.cache/uv \
     uv venv --python /usr/bin/python3 /venv && \
     uv pip install --python /venv/bin/python --no-build \
@@ -154,7 +154,7 @@ FROM base AS dev
 USER root
 
 # uv comes from its official image, pinned by digest
-COPY --link --from=ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb /uv /uvx /usr/local/bin/
+COPY --link --from=ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /uvx /usr/local/bin/
 # OpenSlide and fastslide headers, pkg-config files and OpenSlide's tools
 COPY --link --from=openslide /devel/ /
 COPY --link --from=fastslide /devel/ /
