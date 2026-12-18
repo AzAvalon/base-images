@@ -48,8 +48,8 @@ RUN meson setup build --buildtype=release --prefix=/usr/local --libdir=lib \
 
 FROM builder AS fastslide-source
 
-ARG FASTSLIDE_VERSION=0.8.6 \
-    FASTSLIDE_COMMIT=004355421e0ff4683ca7f381f6c56f03c2012ef5
+ARG FASTSLIDE_VERSION=0.8.7 \
+    FASTSLIDE_COMMIT=787b9efcfe05c53739c6349e098afeeb91deba1c
 RUN git clone --depth 1 --branch "$FASTSLIDE_VERSION" https://github.com/NKI-AI/fastslide /src/fastslide && \
     test "$(git -C /src/fastslide rev-parse HEAD)" = "$FASTSLIDE_COMMIT"
 # C flags for fastslide's wraps: jxrlib passes mismatched pointer types, an
@@ -169,13 +169,13 @@ ARG TARGETARCH
 #   node: https://nodejs.org/dist/v<v>/SHASUMS256.txt (linux-x64, linux-arm64 .tar.xz)
 #   geckodriver: the digest of geckodriver-v<v>-linux64 / -linux-aarch64 .tar.gz
 #     on its GitHub release
-ARG RUSTUP_VERSION=1.29.3 \
+ARG RUSTUP_VERSION=1.29.4 \
     RUSTUP_SHA256_AMD64=b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55 \
     RUSTUP_SHA256_ARM64=9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282 \
-    BINSTALL_VERSION=1.27.0 \
+    BINSTALL_VERSION=1.30.0 \
     BINSTALL_SHA256_AMD64=b2e4b70fcddc5bd6fd90c5cf8dc17b4cf0ea54a3db16c65ee0307f42c9bd3187 \
     BINSTALL_SHA256_ARM64=84f2afefd325e52c92702a1f2a396902301ccdafd7614270cbbf46b9cff3accf \
-    NODE_VERSION=24.23.0 \
+    NODE_VERSION=24.24.0 \
     NODE_SHA256_AMD64=2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369 \
     NODE_SHA256_ARM64=2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b \
     GECKODRIVER_VERSION=0.37.1 \
