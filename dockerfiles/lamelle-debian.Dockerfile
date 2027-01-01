@@ -8,7 +8,7 @@
 
 
 # debian:trixie-slim
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS builder
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS builder
 
 # meson + ninja and the libraries OpenSlide links (libdicom is not in trixie:
 # it comes from OpenSlide's meson subproject). fastslide builds its own codecs
@@ -102,7 +102,7 @@ RUN CFLAGS="$FASTSLIDE_CFLAGS" LDFLAGS="$FASTSLIDE_LDFLAGS" meson setup build --
 # options from its pyproject.toml.
 FROM fastslide-source AS fastslide-wheel
 
-COPY --link --from=ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /usr/local/bin/
+COPY --link --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /usr/local/bin/
 RUN --mount=type=cache,mode=0755,target=/root/.cache/uv \
     uv venv --python /usr/bin/python3 /venv && \
     uv pip install --python /venv/bin/python --no-build \
@@ -112,7 +112,7 @@ RUN --mount=type=cache,mode=0755,target=/root/.cache/uv \
 
 
 # debian:trixie-slim
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS base
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS base
 
 COPY --link --from=openslide /runtime/ /
 COPY --link --from=fastslide /runtime/ /
@@ -154,7 +154,7 @@ FROM base AS dev
 USER root
 
 # uv comes from its official image, pinned by digest
-COPY --link --from=ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /uvx /usr/local/bin/
+COPY --link --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /usr/local/bin/
 # OpenSlide and fastslide headers, pkg-config files and OpenSlide's tools
 COPY --link --from=openslide /devel/ /
 COPY --link --from=fastslide /devel/ /
