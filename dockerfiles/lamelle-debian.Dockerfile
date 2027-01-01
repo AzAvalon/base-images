@@ -189,7 +189,7 @@ ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
     GITHUB_WORKDIR=/__w \
     PATH=/usr/local/cargo/bin:$PATH \
-    RUST_VERSION=1.100.1 \
+    RUST_VERSION=1.101.0 \
     RUST_MSRV_VERSION=1.99.0 \
     RUST_NIGHTLY=nightly-2026-12-01 \
     MIRI_SYSROOT=/usr/local/miri-sysroot
@@ -253,8 +253,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
       "https://github.com/cargo-bins/cargo-binstall/releases/download/v${BINSTALL_VERSION}/cargo-binstall-${arch}-unknown-linux-musl.tgz" && \
     echo "${binstall_sha}  /tmp/cargo-binstall.tgz" | sha256sum -c - && \
     tar -xzf /tmp/cargo-binstall.tgz -C "$CARGO_HOME/bin" cargo-binstall && \
-    cargo binstall cargo-llvm-cov@0.9.4 cargo-nextest@0.9.154 cargo-hack@0.6.48 \
-      cargo-semver-checks@0.52.0 maturin@1.16.0 cargo-about@0.9.3 \
+    cargo binstall cargo-llvm-cov@0.9.4 cargo-nextest@0.9.155 cargo-hack@0.6.48 \
+      cargo-semver-checks@0.52.0 maturin@1.17.3 cargo-about@0.9.3 \
       wasm-bindgen-cli@0.2.130 --no-confirm --locked && \
     # cargo-fuzz builds for the target it was built for: the glibc build, not
     # the static musl one binstall prefers, where the sanitizers cannot link

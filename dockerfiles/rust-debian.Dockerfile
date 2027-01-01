@@ -54,7 +54,7 @@ ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
     GITHUB_WORKDIR=/__w \
     PATH=/usr/local/cargo/bin:$PATH \
-    RUST_VERSION=1.100.1
+    RUST_VERSION=1.101.0
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
@@ -82,7 +82,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
       "https://github.com/cargo-bins/cargo-binstall/releases/download/v${BINSTALL_VERSION}/cargo-binstall-${arch}-unknown-linux-musl.tgz" && \
     echo "${binstall_sha}  /tmp/cargo-binstall.tgz" | sha256sum -c - && \
     tar -xzf /tmp/cargo-binstall.tgz -C "$CARGO_HOME/bin" cargo-binstall && \
-    cargo binstall cargo-llvm-cov@0.9.4 cargo-nextest@0.9.154 cargo-sweep@0.8.0 maturin@1.16.0 --no-confirm --locked && \
+    cargo binstall cargo-llvm-cov@0.9.4 cargo-nextest@0.9.155 cargo-sweep@0.8.0 maturin@1.17.3 --no-confirm --locked && \
     # Clean
     apt-get remove -y curl && \
     apt-get autoremove -y && \
